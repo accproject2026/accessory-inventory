@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>📦 配件庫存管理系統</title>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<meta name="description" content="門市配件庫存水位管理與補貨試算工具，純瀏覽器離線解析銷售與庫存報表。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none';">
+<script src="./vendor/xlsx.full.min.js" integrity="sha384-gx12pQMMYnabkTgbCHqqrT65RwDnXI/f/dU2H9JUmT0KUeiMF5bf+yroQBmX0Nuk" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -686,7 +688,7 @@ function renderChangelog(){
   const el=document.getElementById('changelog'),list=document.getElementById('changelog-list');
   if(!changelog.length){el.style.display='none';return}
   el.style.display='block';
-  list.innerHTML=changelog.slice(0,15).map(e=>`<div class="cl-entry"><span class="cl-time">${e.time}</span><span>${e.text}</span></div>`).join('');
+  list.innerHTML=changelog.slice(0,15).map(e=>`<div class="cl-entry"><span class="cl-time">${esc(e.time)}</span><span>${esc(e.text)}</span></div>`).join('');
 }
 
 // ── Session ───────────────────────────────────────────────────────
